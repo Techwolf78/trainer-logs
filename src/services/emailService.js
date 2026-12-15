@@ -1,4 +1,5 @@
 // src/services/emailService.js
+import { getApiUrl } from './apiConfig';
 
 /**
  * Sends reminder emails to trainers via Resend backend API
@@ -18,6 +19,7 @@ export async function sendTrainerRemindersViaResend({ trainers, subject, customM
   // Try the base-prefixed path first, fall back to /api/send-reminder
   const base = import.meta.env.BASE_URL || '/';
   const endpoints = [
+    getApiUrl('/api/send-reminder'),
     `${base.replace(/\/$/, '')}/api/send-reminder`,
     '/api/send-reminder'
   ];

@@ -3,6 +3,7 @@ import * as XLSX from 'xlsx';
 import { collection, getDocs, query, where } from 'firebase/firestore';
 import { db } from '../services/firebase';
 import { buildScheduleHtml } from '../utils/trainerEmailTemplate';
+import { getApiUrl } from '../services/apiConfig';
 
 const normalize = (value) =>
   String(value ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -622,7 +623,7 @@ export default function TrainerScheduleEmail() {
     setMessage('');
 
     try {
-      const response = await fetch('/api/send-trainer-schedule', {
+      const response = await fetch(getApiUrl('/api/send-trainer-schedule'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
